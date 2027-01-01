@@ -14,7 +14,7 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pos{font-size:18px;font-weight:500}
 .info{font-size:14px;color:var(--muted)}
-.board{margin:14px 0;border:0.5px solid var(--line);border-radius:12px;padding:10px}
+.board{margin:14px 0;border:0.5px solid var(--line);border-radius:12px;padding:10px}button[id^="song-"]{border-left:6px solid var(--c)}button[id^="song-"][aria-pressed="true"]{background:var(--c);color:#fff;border-color:var(--c)}.board{border-color:var(--accent,var(--line))}
 button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;border:0.5px solid var(--btnb);background:var(--btn);color:var(--fg);cursor:pointer}
 .ctrls{display:flex;gap:8px;flex-wrap:wrap}
 .spd{display:flex;align-items:center;gap:12px;margin-top:14px}
@@ -31,7 +31,7 @@ button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:0 16px
 <h1>Randy Rhoads solos</h1>
 <p class="sub">Watch the fingers move across the fretboard. Use the speed slider to slow it down, and step one note at a time when you need to check a position.</p>
 
-<div class="ctrls" style="margin-bottom:12px"><button id="song-crazy" aria-pressed="true">Crazy Train</button><button id="song-crowley" aria-pressed="false">Mr. Crowley</button><button id="song-steal" aria-pressed="false">Steal Away</button><button id="song-fly" aria-pressed="false">Flying High Again</button><button id="song-otm" aria-pressed="false">Over the Mountain</button><button id="song-crowley2" aria-pressed="false">Mr. Crowley solo 2</button></div>
+<div class="ctrls" style="margin-bottom:12px"><button id="song-crazy" style="--c:#d62828" aria-pressed="true">Crazy Train</button><button id="song-crowley" style="--c:#6a1b9a" aria-pressed="false">Mr. Crowley</button><button id="song-steal" style="--c:#2a9d8f" aria-pressed="false">Steal Away</button><button id="song-fly" style="--c:#e76f00" aria-pressed="false">Flying High Again</button><button id="song-otm" style="--c:#1d4ed8" aria-pressed="false">Over the Mountain</button><button id="song-crowley2" style="--c:#b5179e" aria-pressed="false">Mr. Crowley solo 2</button></div>
 <div class="row">
   <div id="pos" class="pos" aria-live="polite">Ready at bar 102</div>
   <div id="info" class="info"></div>
@@ -152,7 +152,7 @@ document.getElementById("spd").oninput=function(){speed=Number(this.value);docum
 
 var BPM=135;var BARN={};function rebar(){BARN={};ev.forEach(function(e){BARN[e.bar]=(BARN[e.bar]||0)+1;});}rebar();
 function delayFor(n){return Math.round(240000/BPM/BARN[ev[n].bar]*(100/speed));}
-function setSong(k){ev=k==="crazy"?CRAZY:k==="steal"?STEAL:k==="fly"?FLY:k==="otm"?OTM:k==="crowley2"?CROWLEY2:CROWLEY;BPM=k==="steal"?166:k==="fly"?124:k==="otm"?140:135;rebar();cur=-1;stop();show(-1);document.getElementById("song-crazy").setAttribute("aria-pressed",k==="crazy"?"true":"false");document.getElementById("song-crowley").setAttribute("aria-pressed",k==="crowley"?"true":"false");document.getElementById("song-steal").setAttribute("aria-pressed",k==="steal"?"true":"false");document.getElementById("song-fly").setAttribute("aria-pressed",k==="fly"?"true":"false");document.getElementById("song-otm").setAttribute("aria-pressed",k==="otm"?"true":"false");document.getElementById("song-crowley2").setAttribute("aria-pressed",k==="crowley2"?"true":"false");}
+function setSong(k){document.documentElement.style.setProperty("--accent",{crazy:"#d62828",crowley:"#6a1b9a",steal:"#2a9d8f",fly:"#e76f00",otm:"#1d4ed8",crowley2:"#b5179e"}[k]||"#888");ev=k==="crazy"?CRAZY:k==="steal"?STEAL:k==="fly"?FLY:k==="otm"?OTM:k==="crowley2"?CROWLEY2:CROWLEY;BPM=k==="steal"?166:k==="fly"?124:k==="otm"?140:135;rebar();cur=-1;stop();show(-1);document.getElementById("song-crazy").setAttribute("aria-pressed",k==="crazy"?"true":"false");document.getElementById("song-crowley").setAttribute("aria-pressed",k==="crowley"?"true":"false");document.getElementById("song-steal").setAttribute("aria-pressed",k==="steal"?"true":"false");document.getElementById("song-fly").setAttribute("aria-pressed",k==="fly"?"true":"false");document.getElementById("song-otm").setAttribute("aria-pressed",k==="otm"?"true":"false");document.getElementById("song-crowley2").setAttribute("aria-pressed",k==="crowley2"?"true":"false");}
 document.getElementById("song-crazy").onclick=function(){setSong("crazy");};
 document.getElementById("song-crowley").onclick=function(){setSong("crowley");};document.getElementById("song-steal").onclick=function(){setSong("steal");};document.getElementById("song-fly").onclick=function(){setSong("fly");};document.getElementById("song-otm").onclick=function(){setSong("otm");};document.getElementById("song-crowley2").onclick=function(){setSong("crowley2");};
 var lg=document.getElementById("legend");
