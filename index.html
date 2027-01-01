@@ -140,11 +140,22 @@ function setHands(upto){
   for(var n=0;n<=upto;n++){hand[ev[n].k]={f:ev[n].f,s:ev[n].s};}
 }
 var OPEN=[64,59,55,50,45,40];var soundOn=true;var actx=null;
+var soundStatus=null;
+function setSoundStatus(msg){if(soundStatus)soundStatus.textContent=msg;}
+function ensureAudio(){
+  if(!actx){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){setSoundStatus("Sound: this browser has no Web Audio");return null;}
+    actx=new AC();
+  }
+  if(actx.state==="suspended")actx.resume();
+  setSoundStatus("Sound: on ("+actx.state+")");
+  return actx;
+}
 function playNote(s,f,o){
   o=o||{};
   try{
-    if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
-    if(actx.state==="suspended")actx.resume();
+    if(!ensureAudio())return;
     var m=OPEN[s]+f, hz=440*Math.pow(2,(m-69)/12), t=actx.currentTime;
     var dur=o.bend?0.9:0.35;
     var osc=actx.createOscillator(), g=actx.createGain(), lp=actx.createBiquadFilter();
@@ -162,14 +173,22 @@ function playNote(s,f,o){
     g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
     osc.connect(lp);lp.connect(g);g.connect(actx.destination);
     osc.start(t);osc.stop(t+dur+0.05);
-  }catch(err){}
+  }catch(err){setSoundStatus("Sound error: "+err.message);}
 }
 (function(){
   var lab=document.createElement("label");
   lab.style.cssText="margin-left:8px;font-size:14px;cursor:pointer;user-select:none";
   lab.innerHTML='<input type="checkbox" checked> Sound';
-  lab.querySelector("input").onchange=function(){soundOn=this.checked;};
-  document.getElementById("play").parentNode.appendChild(lab);
+  lab.querySelector("input").onchange=function(){soundOn=this.checked;if(soundOn)ensureAudio();};
+  var test=document.createElement("button");
+  test.textContent="Test sound";
+  test.style.cssText="margin-left:8px;font-size:14px";
+  test.onclick=function(){ensureAudio();playNote(4,0,{});};
+  soundStatus=document.createElement("span");
+  soundStatus.style.cssText="margin-left:8px;font-size:13px;opacity:0.7";
+  soundStatus.textContent="Sound: press Play or Test sound";
+  var host=document.getElementById("play").parentNode;
+  host.appendChild(lab);host.appendChild(test);host.appendChild(soundStatus);
 })();
 function show(n){
   cur=n;
