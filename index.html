@@ -147,9 +147,13 @@ function ensureAudio(){
     var AC=window.AudioContext||window.webkitAudioContext;
     if(!AC){setSoundStatus("Sound: this browser has no Web Audio");return null;}
     actx=new AC();
+    actx.onstatechange=function(){setSoundStatus("Sound: "+actx.state);};
   }
-  if(actx.state==="suspended")actx.resume();
-  setSoundStatus("Sound: on ("+actx.state+")");
+  if(actx.state!=="running"){
+    actx.resume().then(function(){setSoundStatus("Sound: "+actx.state);},
+      function(e){setSoundStatus("Sound error: "+e.message);});
+  }
+  setSoundStatus("Sound: "+actx.state);
   return actx;
 }
 function playNote(s,f,o){
