@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crazy Train solo fretboard, bars 102 to 117</title>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#6b6b6b;--line:#cfcfcf;--line2:#e6e6e6;--btn:#f4f4f4;--btnb:#d0d0d0}
+@media (prefers-color-scheme: dark){:root{--bg:#1e1e1e;--fg:#f0f0f0;--muted:#a3a3a3;--line:#4a4a4a;--line2:#333;--btn:#2a2a2a;--btnb:#4a4a4a}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);padding:20px;max-width:880px;margin-inline:auto}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+.sub{font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.6}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pos{font-size:18px;font-weight:500}
+.info{font-size:14px;color:var(--muted)}
+.board{margin:14px 0;border:0.5px solid var(--line);border-radius:12px;padding:10px}
+button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;border:0.5px solid var(--btnb);background:var(--btn);color:var(--fg);cursor:pointer}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.spd{display:flex;align-items:center;gap:12px;margin-top:14px}
+.spd label{font-size:14px;color:var(--muted);white-space:nowrap}
+.spd input{flex:1}
+.spdout{font-size:14px;font-weight:500;min-width:48px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.note{font-size:14px;line-height:1.7;color:var(--muted);margin:14px 0 0}
+</style>
+</head>
+<body>
+<h1>Crazy Train solo, bars 102 to 117</h1>
+<p class="sub">Watch the fingers move across the fretboard. Use the speed slider to slow it down, and step one note at a time when you need to check a position.</p>
+
+<div class="row">
+  <div id="pos" class="pos" aria-live="polite">Ready at bar 102</div>
+  <div id="info" class="info"></div>
+</div>
+
+<div class="board"><div id="board"></div></div>
+
+<div class="ctrls">
+  <button id="back" aria-label="Step back">Back</button>
+  <button id="play" aria-label="Play">Play</button>
+  <button id="fwd" aria-label="Step forward">Next</button>
+  <button id="reset" aria-label="Restart">Restart</button>
+</div>
+
+<div class="spd">
+  <label for="spd">Speed</label>
+  <input type="range" id="spd" min="10" max="100" step="5" value="30">
+  <span id="spdout" class="spdout">30%</span>
+</div>
+
+<div id="legend" class="legend"></div>
+<p class="note">Fingers are inferred from the tab, so check them against the tab and the recording. Bar 108 is not included yet. Bars 112 to 117 were read from small screenshots, so check them against the tab before you rely on them.</p>
+
+<script>
+var NAMES=["High E","B","G","D","A","Low E"];
+var SHORT=["e","B","G","D","A","E"];
+var FN={i:["Index","#378ADD"],r:["Ring","#1D9E75"],p:["Pinky","#D85A30"],t:["Tap","#BA7517"]};
+var ev=[];
+function add(bar,s,list){list.forEach(function(x){ev.push({bar:bar,s:s,f:x[0],k:x[1]});});}
+add(102,1,[[14,"t"],[10,"r"],[7,"i"],[10,"r"],[14,"t"],[7,"i"],[10,"r"],[7,"i"],[10,"r"]]);
+add(103,1,[[7,"i"],[10,"r"],[7,"i"],[10,"r"],[7,"i"]]);
+add(104,1,[[12,"r"],[9,"i"],[12,"r"],[9,"i"],[12,"r"],[9,"i"],[12,"r"],[9,"i"],[12,"r"],[9,"i"],[12,"r"],[9,"i"],[7,"i"],[10,"r"],[7,"i"],[10,"r"],[7,"i"]]);
+ev.push({bar:105,s:2,f:9,k:"i"});ev.push({bar:105,s:1,f:10,k:"r"});ev.push({bar:105,s:2,f:9,k:"i"});
+add(106,0,[[17,"p"],[16,"r"],[14,"i"],[17,"p"]]);
+add(107,0,[[14,"i"],[16,"r"],[17,"p"],[17,"p"]]);
+ev.push({bar:109,s:1,f:17,k:"p"});ev.push({bar:109,s:2,f:16,k:"r"});ev.push({bar:109,s:2,f:16,k:"r"});ev.push({bar:109,s:2,f:14,k:"i"});ev.push({bar:109,s:2,f:14,k:"i"});ev.push({bar:109,s:2,f:16,k:"r"});ev.push({bar:109,s:1,f:14,k:"i"});ev.push({bar:109,s:1,f:17,k:"p"});
+add(110,0,[[17,"p"],[14,"i"],[17,"p"],[14,"i"],[17,"p"],[14,"i"],[17,"p"],[14,"i"],[17,"p"],[14,"i"]]);
+add(111,0,[[20,"p"],[17,"i"],[21,"p"],[17,"i"],[21,"p"],[17,"i"],[21,"p"],[17,"i"]]);
+var R=[[112,0,19,"p"],[112,0,16,"r"],[112,0,17,"i"],[112,0,16,"r"],[112,0,19,"p"],[112,0,16,"r"],[112,0,17,"i"],[112,0,16,"r"],[112,0,19,"p"],[112,0,16,"r"],[112,0,17,"i"],[112,0,16,"r"],[112,0,14,"i"],[112,0,15,"r"],[112,0,14,"i"],[112,0,17,"p"],[112,0,15,"r"],[113,1,17,"i"],[113,0,17,"i"],[113,1,17,"i"],[113,1,17,"p"],[113,1,14,"i"],[113,2,16,"r"],[113,2,14,"i"],[113,3,16,"r"],[114,2,14,"i"],[114,3,16,"r"],[114,3,14,"i"],[114,4,16,"r"],[114,2,14,"i"],[114,3,16,"r"],[114,3,14,"i"],[115,3,13,"i"],[115,3,14,"r"],[115,3,16,"p"],[115,2,13,"i"],[115,2,14,"r"],[115,2,16,"p"],[115,2,14,"r"],[115,2,13,"i"],[115,2,16,"p"],[116,4,14,"i"],[116,4,16,"r"],[116,3,14,"i"],[116,3,16,"r"],[116,2,14,"i"],[116,2,16,"r"],[116,1,14,"i"],[116,1,17,"p"],[116,0,14,"i"],[116,0,17,"p"],[116,0,16,"r"],[116,0,14,"i"],[116,0,14,"i"],[116,0,17,"p"],[116,0,20,"p"],[116,0,17,"i"],[117,0,19,"p"],[117,0,19,"p"],[117,0,19,"p"]];
+R.forEach(function(x){ev.push({bar:x[0],s:x[1],f:x[2],k:x[3]});});
+
+var cur=-1, timer=null, speed=30;
+var NS="http://www.w3.org/2000/svg";
+function X(f){return (f-6)*34+40;}
+function Y(s){return 26+s*38;}
+function el(tag,attrs,style){var e=document.createElementNS(NS,tag);Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k]);});if(style)e.setAttribute("style",style);return e;}
+var svg=el("svg",{viewBox:"0 0 620 270",width:"100%",role:"img","aria-label":"Fretboard showing the current finger position"});
+document.getElementById("board").appendChild(svg);
+for(var s=0;s<6;s++){
+  svg.appendChild(el("line",{x1:X(6),y1:Y(s),x2:X(21),y2:Y(s)},"stroke:var(--line);stroke-width:1.2"));
+  var lb=el("text",{x:14,y:Y(s)+5},"font-size:13px;fill:var(--muted)");lb.textContent=SHORT[s];svg.appendChild(lb);
+}
+for(var f=6;f<=21;f++){
+  svg.appendChild(el("line",{x1:X(f),y1:Y(0)-14,x2:X(f),y2:Y(5)+14},"stroke:var(--line2);stroke-width:1"));
+  var t=el("text",{x:X(f),y:258,"text-anchor":"middle"},"font-size:12px;fill:var(--muted)");t.textContent=String(f);svg.appendChild(t);
+}
+var markers=el("g",{});svg.appendChild(markers);
+var active=el("g",{});svg.appendChild(active);
+var hand={i:null,r:null,p:null,t:null};
+
+function drawState(){
+  while(markers.firstChild)markers.removeChild(markers.firstChild);
+  while(active.firstChild)active.removeChild(active.firstChild);
+  Object.keys(hand).forEach(function(k){
+    var h=hand[k]; if(!h)return;
+    markers.appendChild(el("circle",{cx:X(h.f),cy:Y(h.s),r:7,fill:FN[k][1],opacity:"0.4"}));
+  });
+  if(cur>=0){
+    var e=ev[cur];
+    active.appendChild(el("circle",{cx:X(e.f),cy:Y(e.s),r:15,fill:FN[e.k][1]}));
+    var tx=el("text",{x:X(e.f),y:Y(e.s)+5,"text-anchor":"middle"},"font-size:13px;font-weight:500;fill:#ffffff");
+    tx.textContent=FN[e.k][0][0];
+    active.appendChild(tx);
+  }
+}
+function setHands(upto){
+  hand={i:null,r:null,p:null,t:null};
+  for(var n=0;n<=upto;n++){hand[ev[n].k]={f:ev[n].f,s:ev[n].s};}
+}
+function show(n){
+  cur=n;
+  if(n<0){
+    setHands(-1);drawState();
+    document.getElementById("pos").textContent="Ready at bar 102";
+    document.getElementById("info").textContent="";
+    return;
+  }
+  setHands(n);drawState();
+  var e=ev[n];
+  document.getElementById("pos").textContent="Bar "+e.bar+" · fret "+e.f;
+  document.getElementById("info").textContent=FN[e.k][0]+" finger on the "+NAMES[e.s]+" string · note "+(n+1)+" of "+ev.length;
+}
+function setPlayLabel(playing){
+  var b=document.getElementById("play");
+  b.textContent=playing?"Pause":"Play";
+  b.setAttribute("aria-label",playing?"Pause":"Play");
+}
+function stop(){
+  clearTimeout(timer);timer=null;setPlayLabel(false);
+}
+function tick(){
+  if(cur>=ev.length-1){stop();return;}
+  show(cur+1);
+  timer=setTimeout(tick, Math.round(900*(100/speed)));
+}
+function play(){
+  if(timer){stop();return;}
+  if(cur>=ev.length-1)cur=-1;
+  setPlayLabel(true);
+  tick();
+}
+document.getElementById("play").onclick=play;
+document.getElementById("fwd").onclick=function(){stop();if(cur<ev.length-1)show(cur+1);};
+document.getElementById("back").onclick=function(){stop();if(cur>0)show(cur-1);else show(-1);};
+document.getElementById("reset").onclick=function(){stop();show(-1);};
+document.getElementById("spd").oninput=function(){speed=Number(this.value);document.getElementById("spdout").textContent=speed+"%";};
+
+var lg=document.getElementById("legend");
+Object.keys(FN).forEach(function(k){
+  var sp=document.createElement("span");
+  var d=document.createElement("span");
+  d.className="dot";d.style.background=FN[k][1];
+  sp.appendChild(d);sp.appendChild(document.createTextNode(FN[k][0]));
+  lg.appendChild(sp);
+});
+show(-1);
+</script>
+</body>
+</html>
