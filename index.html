@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crazy Train solo fretboard, bars 102 to 117</title>
+<title>Randy Rhoads solos</title>
 <style>
 :root{--bg:#ffffff;--fg:#1a1a1a;--muted:#6b6b6b;--line:#cfcfcf;--line2:#e6e6e6;--btn:#f4f4f4;--btnb:#d0d0d0}
 @media (prefers-color-scheme: dark){:root{--bg:#1e1e1e;--fg:#f0f0f0;--muted:#a3a3a3;--line:#4a4a4a;--line2:#333;--btn:#2a2a2a;--btnb:#4a4a4a}}
@@ -28,9 +28,10 @@ button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:0 16px
 </style>
 </head>
 <body>
-<h1>Crazy Train solo, bars 102 to 117</h1>
+<h1>Randy Rhoads solos</h1>
 <p class="sub">Watch the fingers move across the fretboard. Use the speed slider to slow it down, and step one note at a time when you need to check a position.</p>
 
+<div class="ctrls" style="margin-bottom:12px"><button id="song-crazy" aria-pressed="true">Crazy Train</button><button id="song-crowley" aria-pressed="false">Mr. Crowley</button></div>
 <div class="row">
   <div id="pos" class="pos" aria-live="polite">Ready at bar 102</div>
   <div id="info" class="info"></div>
@@ -72,6 +73,7 @@ add(111,0,[[20,"p"],[17,"i"],[21,"p"],[17,"i"],[21,"p"],[17,"i"],[21,"p"],[17,"i
 var R=[[112,0,19,"p"],[112,0,16,"r"],[112,0,17,"i"],[112,0,16,"r"],[112,0,19,"p"],[112,0,16,"r"],[112,0,17,"i"],[112,0,16,"r"],[112,0,19,"p"],[112,0,16,"r"],[112,0,17,"i"],[112,0,16,"r"],[112,0,14,"i"],[112,0,15,"r"],[112,0,14,"i"],[112,0,17,"p"],[112,0,15,"r"],[113,1,17,"i"],[113,0,17,"i"],[113,1,17,"i"],[113,1,17,"p"],[113,1,14,"i"],[113,2,16,"r"],[113,2,14,"i"],[113,3,16,"r"],[114,2,14,"i"],[114,3,16,"r"],[114,3,14,"i"],[114,4,16,"r"],[114,2,14,"i"],[114,3,16,"r"],[114,3,14,"i"],[115,3,13,"i"],[115,3,14,"r"],[115,3,16,"p"],[115,2,13,"i"],[115,2,14,"r"],[115,2,16,"p"],[115,2,14,"r"],[115,2,13,"i"],[115,2,16,"p"],[116,4,14,"i"],[116,4,16,"r"],[116,3,14,"i"],[116,3,16,"r"],[116,2,14,"i"],[116,2,16,"r"],[116,1,14,"i"],[116,1,17,"p"],[116,0,14,"i"],[116,0,17,"p"],[116,0,16,"r"],[116,0,14,"i"],[116,0,14,"i"],[116,0,17,"p"],[116,0,20,"p"],[116,0,17,"i"],[117,0,19,"p"],[117,0,19,"p"],[117,0,19,"p"]];
 R.forEach(function(x){ev.push({bar:x[0],s:x[1],f:x[2],k:x[3]});});
 
+var CRAZY=ev;var CROWLEY=[];
 var cur=-1, timer=null, speed=30;
 var NS="http://www.w3.org/2000/svg";
 function X(f){return (f-6)*34+40;}
@@ -114,7 +116,7 @@ function show(n){
   cur=n;
   if(n<0){
     setHands(-1);drawState();
-    document.getElementById("pos").textContent="Ready at bar 102";
+    document.getElementById("pos").textContent=ev.length?"Ready at bar 102":"Mr. Crowley: solo not read yet";
     document.getElementById("info").textContent="";
     return;
   }
@@ -150,6 +152,9 @@ document.getElementById("spd").oninput=function(){speed=Number(this.value);docum
 
 var BARN={};ev.forEach(function(e){BARN[e.bar]=(BARN[e.bar]||0)+1;});
 function delayFor(n){return Math.round(240000/135/BARN[ev[n].bar]*(100/speed));}
+function setSong(k){ev=k==="crazy"?CRAZY:CROWLEY;cur=-1;stop();show(-1);document.getElementById("song-crazy").setAttribute("aria-pressed",k==="crazy"?"true":"false");document.getElementById("song-crowley").setAttribute("aria-pressed",k==="crowley"?"true":"false");}
+document.getElementById("song-crazy").onclick=function(){setSong("crazy");};
+document.getElementById("song-crowley").onclick=function(){setSong("crowley");};
 var lg=document.getElementById("legend");
 Object.keys(FN).forEach(function(k){
   var sp=document.createElement("span");
