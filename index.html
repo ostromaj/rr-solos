@@ -112,6 +112,29 @@ function setHands(upto){
   hand={i:null,r:null,p:null,t:null};
   for(var n=0;n<=upto;n++){hand[ev[n].k]={f:ev[n].f,s:ev[n].s};}
 }
+var OPEN=[64,59,55,50,45,40];var soundOn=true;var actx=null;
+function playNote(s,f){
+  try{
+    if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended")actx.resume();
+    var m=OPEN[s]+f, hz=440*Math.pow(2,(m-69)/12), t=actx.currentTime;
+    var o=actx.createOscillator(), g=actx.createGain(), lp=actx.createBiquadFilter();
+    o.type="sawtooth"; o.frequency.value=hz;
+    lp.type="lowpass"; lp.frequency.value=Math.min(6000,hz*5);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.25,t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);
+    o.connect(lp);lp.connect(g);g.connect(actx.destination);
+    o.start(t);o.stop(t+0.4);
+  }catch(err){}
+}
+(function(){
+  var lab=document.createElement("label");
+  lab.style.cssText="margin-left:8px;font-size:14px;cursor:pointer;user-select:none";
+  lab.innerHTML='<input type="checkbox" checked> Sound';
+  lab.querySelector("input").onchange=function(){soundOn=this.checked;};
+  document.getElementById("play").parentNode.appendChild(lab);
+})();
 function show(n){
   cur=n;
   if(n<0){
@@ -122,6 +145,7 @@ function show(n){
   }
   setHands(n);drawState();
   var e=ev[n];
+  if(soundOn)playNote(e.s,e.f);
   document.getElementById("pos").textContent="Bar "+e.bar+" · fret "+e.f;
   document.getElementById("info").textContent=FN[e.k][0]+" finger on the "+NAMES[e.s]+" string · note "+(n+1)+" of "+ev.length;
 }
