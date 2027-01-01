@@ -52,7 +52,7 @@ button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:0 16px
 </div>
 
 <div id="legend" class="legend"></div>
-<p class="note">Fingers are inferred from the tab, so check them against the tab and the recording. Bar 108 is not included yet. Bars 112 to 117 were read from small screenshots, so check them against the tab before you rely on them.</p>
+<p class="note">At 100%, the notes play at the tempo in the tab (135 BPM), with each bar spread evenly across its notes. Fingers are inferred from the tab, so check them against the tab and the recording. Bar 108 is not included yet. Bars 112 to 117 were read from small screenshots, so check them against the tab before you rely on them.</p>
 
 <script>
 var NAMES=["High E","B","G","D","A","Low E"];
@@ -134,7 +134,7 @@ function stop(){
 function tick(){
   if(cur>=ev.length-1){stop();return;}
   show(cur+1);
-  timer=setTimeout(tick, Math.round(900*(100/speed)));
+  timer=setTimeout(tick, delayFor(cur));
 }
 function play(){
   if(timer){stop();return;}
@@ -148,6 +148,8 @@ document.getElementById("back").onclick=function(){stop();if(cur>0)show(cur-1);e
 document.getElementById("reset").onclick=function(){stop();show(-1);};
 document.getElementById("spd").oninput=function(){speed=Number(this.value);document.getElementById("spdout").textContent=speed+"%";};
 
+var BARN={};ev.forEach(function(e){BARN[e.bar]=(BARN[e.bar]||0)+1;});
+function delayFor(n){return Math.round(240000/135/BARN[ev[n].bar]*(100/speed));}
 var lg=document.getElementById("legend");
 Object.keys(FN).forEach(function(k){
   var sp=document.createElement("span");
